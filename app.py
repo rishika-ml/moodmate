@@ -13,6 +13,14 @@ from langchain_core.messages import SystemMessage, HumanMessage, AIMessage
 
 load_dotenv()
 
+try:
+    cloud_api_key = st.secrets.get("GROQ_API_KEY")
+except Exception:
+    cloud_api_key = None
+
+if cloud_api_key:
+    os.environ["GROQ_API_KEY"] = str(cloud_api_key)
+
 
 # ==========================================================
 # PAGE CONFIGURATION
